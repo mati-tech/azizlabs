@@ -2,6 +2,9 @@
 
 _Updated: 2026-12-29_
 
+**T-01 is merged to `main` (PR #1, squashed).** The repo is deploy-ready; only
+the owner-side Pages/DNS switches remain (see "Blocked on the owner").
+
 ## What works today
 - The full site is built and generated: English (`/`) and Russian (`/ru/`)
   pages, services grid, about, contact, footer.
@@ -15,11 +18,13 @@ _Updated: 2026-12-29_
   checks, and the prerender freshness gate.
 
 ## In flight
-- Nothing. Initial build is complete and ready to review/merge.
+- Nothing. Initial build is merged to `main`.
 
 ## Blocked on the owner
 1. **Enable GitHub Pages** (Settings → Pages → Deploy from a branch → `main` /
-   root; custom domain `azizlabs.tech`; Enforce HTTPS).
+   root; custom domain `azizlabs.tech`; Enforce HTTPS). The Pages REST API is
+   not reachable from the build session, so this must be switched on in the
+   GitHub web UI.
 2. **DNS at the registrar:** apex `A` records to GitHub Pages IPs + `www` CNAME
    to `mati-tech.github.io`; a CNAME per service subdomain pointing at its host.
    (Exact records are in `README.md` → Deployment.)

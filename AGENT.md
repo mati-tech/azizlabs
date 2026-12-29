@@ -94,13 +94,15 @@ and update `PROJECT_STATUS.md` / `improvement.md` **in place**.
 
 ## §8 Task backlog
 
-- **T-01 — Scaffold the site** · _Done (initial build)_
+- **T-01 — Scaffold the site** · _Done (PR #1, squash-merged to main)_
   Data model, template, prerender, styles, JS, SEO assets, og.png, CI, docs.
   **Accept:** `node tools/prerender.js --check` ✅, `node tools/check-data.js` ✅,
   `node --check` on all JS ✅, pages render in light/dark + EN/RU, total page
   weight < 100 KB (excl. og.png).
 
-- **T-02 — Enable GitHub Pages + DNS** · _Planned (owner action)_
+- **T-02 — Enable GitHub Pages + DNS** · _In progress (owner action; the Pages
+  API is blocked from the build session, so Pages must be switched on in the
+  repo UI)_
   Turn on Pages (main / root), set custom domain, enforce HTTPS; add apex A
   records + `www` CNAME; point each service subdomain CNAME at its host.
   **Accept:** `https://azizlabs.tech` and `/ru/` serve over HTTPS; no mixed
