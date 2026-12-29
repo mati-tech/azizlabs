@@ -121,3 +121,11 @@ and update `PROJECT_STATUS.md` / `improvement.md` **in place**.
 - **T-05 — Flip BeHuman / Expense Tracker to live** · _Planned (when ready)_
   Change their `status` from `soon` to `beta`/`live` in `site-data.js`,
   regenerate. **Accept:** cards become clickable; footer links activate.
+
+- **T-06 — Visual polish (animations + detail)** · _Done (PR #2)_
+  Aurora hero, scroll-reveal, gradient logo/headline accent, build chips, richer
+  cards, "How we work" section, header nav + active state, footer columns +
+  back-to-top. New copy added to `site-data.js` (EN+RU).
+  **Accept:** `--check` ✅, `check-data` ✅, `node --check` ✅; light/dark + EN/RU
+  render; animations respect `prefers-reduced-motion`; page fully visible with JS
+  off; first-view weight < 100 KB (≈55 KB).

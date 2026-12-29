@@ -2,14 +2,13 @@
 /*
  * tools/prerender.js — generate the static pages from the template + data.
  *
- * Usage:
  *   node tools/prerender.js          Write index.html, ru/index.html,
  *                                    sitemap.xml and robots.txt.
  *   node tools/prerender.js --check  Verify the committed files match what
  *                                    would be generated; exit 1 if stale.
  *
- * No dependencies. Node only. The generated files are committed so GitHub
- * Pages serves them directly with no build step.
+ * No dependencies. Node only. Generated files are committed so GitHub Pages
+ * serves them directly with no build step.
  */
 "use strict";
 
@@ -20,6 +19,7 @@ var ROOT = path.resolve(__dirname, "..");
 var data = require(path.join(ROOT, "site-data.js"));
 var CONFIG = data.CONFIG;
 var SERVICES = data.SERVICES;
+var PRINCIPLES = data.PRINCIPLES;
 var ICONS = data.ICONS;
 var TEXT = data.TEXT;
 
@@ -27,11 +27,8 @@ var CHECK = process.argv.indexOf("--check") !== -1;
 
 // ---- helpers ---------------------------------------------------------------
 
-function read(rel) {
-  return fs.readFileSync(path.join(ROOT, rel), "utf8");
-}
+function read(rel) { return fs.readFileSync(path.join(ROOT, rel), "utf8"); }
 
-// HTML-escape for text that goes into element content or double-quoted attrs.
 function esc(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -40,8 +37,6 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-// Replace {{key}} placeholders from a flat map. Unknown placeholders throw,
-// so a missing value is caught at build time rather than shipped blank.
 function fill(template, map) {
   return template.replace(/\{\{(\w+)\}\}/g, function (m, key) {
     if (!Object.prototype.hasOwnProperty.call(map, key)) {
@@ -51,73 +46,131 @@ function fill(template, map) {
   });
 }
 
+function icon(name) {
+  var i = ICONS[name];
+  if (!i) { throw new Error("prerender: missing icon '" + name + "'"); }
+  return i;
+}
+
 var STATUS_CLASS = { live: "badge-live", beta: "badge-beta", soon: "badge-soon" };
 
-// ---- render one service card ----------------------------------------------
+// ---- service cards ---------------------------------------------------------
 
-function renderCard(svc, lang) {
+function renderCard(svc, lang, idx) {
   var t = TEXT[lang];
   var meta = t.services[svc.id];
   if (!meta) { throw new Error("prerender: missing service text for '" + svc.id + "' (" + lang + ")"); }
-  var icon = ICONS[svc.icon];
-  if (!icon) { throw new Error("prerender: missing icon '" + svc.icon + "' for service '" + svc.id + "'"); }
-
   var badgeClass = STATUS_CLASS[svc.status];
-  if (!badgeClass) { throw new Error("prerender: unknown status '" + svc.status + "' for service '" + svc.id + "'"); }
-  var badgeText = t.status[svc.status];
+  if (!badgeClass) { throw new Error("prerender: unknown status '" + svc.status + "' for '" + svc.id + "'"); }
 
   var name = esc(meta.name);
   var line = esc(meta.line);
   var clickable = svc.status !== "soon";
   var cta = clickable ? esc(t.cardCta) : esc(t.cardSoon);
+  // stagger is handled in CSS via nth-child; data-reveal triggers the animation
 
   var top =
     '        <div class="card-top">\n' +
-    '          <span class="card-icon">' + icon + '</span>\n' +
-    '          <span class="badge ' + badgeClass + '">' + esc(badgeText) + '</span>\n' +
+    '          <span class="card-icon">' + icon(svc.icon) + '</span>\n' +
+    '          <span class="badge ' + badgeClass + '">' + esc(t.status[svc.status]) + '</span>\n' +
     '        </div>\n';
   var body =
-    '        <h3>' + name + '</h3>\n' +
-    '        <p>' + line + '</p>\n' +
-    '        <span class="card-cta">' + cta + (clickable ? ' \u2192' : '') + '</span>\n';
+    '        <h3 class="card-title">' + name + '</h3>\n' +
+    '        <p class="card-desc">' + line + '</p>\n' +
+    '        <span class="card-cta">' + cta + (clickable ? ' <span class="card-arrow" aria-hidden="true">\u2192</span>' : '') + '</span>\n';
 
   if (clickable) {
     return (
-      '      <a class="card" href="' + esc(svc.url) + '" rel="noopener" aria-label="' + name + '">\n' +
+      '      <a class="card" href="' + esc(svc.url) + '" rel="noopener" aria-label="' + name + '" data-reveal>\n' +
       top + body +
       '      </a>'
     );
   }
   return (
-    '      <div class="card card-soon" aria-label="' + name + ' \u2014 ' + esc(badgeText) + '">\n' +
+    '      <div class="card card-soon" aria-label="' + name + ' \u2014 ' + esc(t.status[svc.status]) + '" data-reveal>\n' +
     top + body +
     '      </div>'
   );
 }
 
 function renderGrid(lang) {
-  return SERVICES.map(function (s) { return renderCard(s, lang); }).join("\n");
+  return SERVICES.map(function (s, i) { return renderCard(s, lang, i); }).join("\n");
 }
+
+// ---- "how we work" items ---------------------------------------------------
+
+function renderWork(lang) {
+  var t = TEXT[lang];
+  return PRINCIPLES.map(function (p) {
+    var meta = t.work.items[p.id];
+    if (!meta) { throw new Error("prerender: missing work text for '" + p.id + "' (" + lang + ")"); }
+    return (
+      '      <div class="work-card" data-reveal>\n' +
+      '        <span class="work-icon" aria-hidden="true">' + icon(p.icon) + '</span>\n' +
+      '        <h3 class="work-title">' + esc(meta.title) + '</h3>\n' +
+      '        <p class="work-body">' + esc(meta.body) + '</p>\n' +
+      '      </div>'
+    );
+  }).join("\n");
+}
+
+// ---- hero build chips ------------------------------------------------------
+
+function renderBuilds(lang) {
+  var list = TEXT[lang].hero.builds || [];
+  return list.map(function (b) {
+    return '            <li class="build-chip">' + esc(b) + '</li>';
+  }).join("\n");
+}
+
+// ---- header nav ------------------------------------------------------------
+
+function renderNavMenu(lang) {
+  var m = TEXT[lang].nav.menu;
+  var items = [
+    { href: "#services", label: m.services },
+    { href: "#work", label: m.work },
+    { href: "#about", label: m.about },
+    { href: "#contact", label: m.contact }
+  ];
+  return items.map(function (it) {
+    return '        <a class="nav-link" href="' + it.href + '">' + esc(it.label) + '</a>';
+  }).join("\n");
+}
+
+// ---- footer links + connect ------------------------------------------------
 
 function renderFooterLinks(lang) {
   var t = TEXT[lang];
   return SERVICES.map(function (s) {
     var name = esc(t.services[s.id].name);
     if (s.status === "soon") {
-      return '          <li><span>' + name + '</span></li>';
+      return '          <li><span class="footer-muted">' + name + '</span></li>';
     }
     return '          <li><a href="' + esc(s.url) + '" rel="noopener">' + name + '</a></li>';
   }).join("\n");
 }
 
+function renderFooterConnect(lang) {
+  var t = TEXT[lang];
+  var rows = [
+    '          <li><a href="' + esc(CONFIG.telegram) + '" rel="noopener">' + esc(t.contact.telegram) + '</a></li>',
+    '          <li><a href="' + esc(CONFIG.github) + '" rel="noopener">' + esc(t.contact.github) + '</a></li>'
+  ];
+  if (CONFIG.email) {
+    rows.push('          <li><a href="mailto:' + esc(CONFIG.email) + '">' + esc(t.contact.email) + '</a></li>');
+  }
+  return rows.join("\n");
+}
+
 function renderEmailItem(lang) {
-  if (!CONFIG.email) { return ""; } // hidden while empty
+  if (!CONFIG.email) { return ""; }
   var t = TEXT[lang];
   return (
     '          <li>\n' +
     '            <a class="contact-item" href="mailto:' + esc(CONFIG.email) + '">\n' +
-    '              <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg></span>\n' +
-    '              <span><span class="contact-label">' + esc(t.contact.email) + '</span><br><span class="contact-value">' + esc(CONFIG.email) + '</span></span>\n' +
+    '              <span class="card-icon" aria-hidden="true">' + icon("mail") + '</span>\n' +
+    '              <span class="contact-text"><span class="contact-label">' + esc(t.contact.email) + '</span><span class="contact-value">' + esc(CONFIG.email) + '</span></span>\n' +
     '            </a>\n' +
     '          </li>'
   );
@@ -132,7 +185,6 @@ function jsonLd() {
     "logo": CONFIG.url + "/og.png",
     "sameAs": [CONFIG.telegram, CONFIG.github]
   };
-  // Compact JSON; '<' escaped to keep it safe inside <script>.
   return JSON.stringify(obj).replace(/</g, "\\u003c");
 }
 
@@ -156,24 +208,39 @@ function renderPage(lang, template) {
     jsonld: jsonLd(),
     skip: esc(t.skip),
     homeHref: isRu ? "/ru/" : "/",
+    navAria: esc(t.brand || CONFIG.brand),
+    navMenu: renderNavMenu(lang),
     switchHref: isRu ? "/" : "/ru/",
     otherLang: otherLang,
     switchTo: esc(t.nav.switchTo),
     switchLabel: esc(t.nav.switchLabel),
     studioUrl: esc(CONFIG.studioUrl),
     navOrder: esc(t.nav.order),
-    heroTitle: esc(t.hero.title),
+
+    heroEyebrow: esc(t.hero.eyebrow),
+    heroTitleA: esc(t.hero.titleA),
+    heroTitleB: esc(t.hero.titleB),
     heroSubtitle: esc(t.hero.subtitle),
     heroExplore: esc(t.hero.explore),
     heroOrder: esc(t.hero.order),
+    heroBuildsLabel: esc(t.hero.buildsLabel),
+    heroBuilds: renderBuilds(lang),
+
     sectionServices: esc(t.sections.services),
-    sectionAbout: esc(t.sections.about),
-    sectionContact: esc(t.sections.contact),
+    servicesLead: esc(t.sections.servicesLead),
     servicesGrid: renderGrid(lang),
+
+    sectionWork: esc(t.sections.work),
+    workLead: esc(t.sections.workLead),
+    workItems: renderWork(lang),
+
+    sectionAbout: esc(t.sections.about),
     aboutP1: esc(t.about.p1),
     aboutP2: esc(t.about.p2),
     aboutP3: esc(t.about.p3),
     aboutP4: esc(t.about.p4),
+
+    sectionContact: esc(t.sections.contact),
     contactIntro: esc(t.contact.intro),
     contactTelegram: esc(t.contact.telegram),
     contactGithub: esc(t.contact.github),
@@ -181,10 +248,18 @@ function renderPage(lang, template) {
     telegramHandle: esc(CONFIG.telegramHandle),
     github: esc(CONFIG.github),
     githubHandle: esc(CONFIG.githubHandle),
+    iconTelegram: icon("telegram"),
+    iconGithub: icon("github"),
     emailItem: renderEmailItem(lang),
-    footerLinks: renderFooterLinks(lang),
+
+    footerTagline: esc(t.footer.tagline),
     footerServicesLabel: esc(t.footer.servicesLabel),
+    footerLinks: renderFooterLinks(lang),
+    footerConnectLabel: esc(t.footer.connectLabel),
+    footerConnect: renderFooterConnect(lang),
     footerRights: esc(t.footer.rights),
+    backToTop: esc(t.footer.backToTop),
+    iconArrowUp: icon("arrowUp"),
     year: String(CONFIG.year)
   };
 
@@ -206,17 +281,12 @@ function renderSitemap() {
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    body + "\n" +
-    "</urlset>\n"
+    body + "\n</urlset>\n"
   );
 }
 
 function renderRobots() {
-  return (
-    "User-agent: *\n" +
-    "Allow: /\n\n" +
-    "Sitemap: " + CONFIG.url + "/sitemap.xml\n"
-  );
+  return "User-agent: *\nAllow: /\n\nSitemap: " + CONFIG.url + "/sitemap.xml\n";
 }
 
 // ---- outputs ---------------------------------------------------------------
