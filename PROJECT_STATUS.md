@@ -7,8 +7,12 @@ the owner-side Pages/DNS switches remain (see "Blocked on the owner").
 
 ## What works today
 - The full site is built and generated: English (`/`) and Russian (`/ru/`)
-  pages, services grid, about, contact, footer.
-- Light and dark mode, responsive down to 360 px, fully readable with JS off.
+  pages, services grid, "How we work" section, about, contact, footer.
+- Polished visuals: animated aurora hero, scroll-reveal, gradient accents, build
+  chips, hover effects, header nav with active-section highlighting, multi-column
+  footer with back-to-top.
+- Light and dark mode, responsive down to 360 px, fully readable with JS off,
+  animations respect `prefers-reduced-motion`.
 - SEO in place: per-language title/description, canonical, hreflang, Open
   Graph + Twitter tags, `og.png`, JSON-LD Organization, `sitemap.xml`,
   `robots.txt`.
@@ -33,10 +37,9 @@ the owner-side Pages/DNS switches remain (see "Blocked on the owner").
    has no blocking third-party resources; see below.
 
 ## Page weight (local build)
-- `index.html` ≈ 11 KB, `ru/index.html` ≈ 13 KB, `styles.css` ≈ 8 KB,
-  `app.js` ≈ 2 KB, `site-data.js` ≈ 6 KB. A first English page view loads
-  well under the 100 KB budget (excluding `og.png`, which is ~17 KB and only
-  used for social previews).
+- First English page view ≈ **55 KB** (`index.html` ≈ 17 KB, `styles.css` ≈ 18 KB,
+  `site-data.js` ≈ 16 KB, `app.js` ≈ 4.6 KB, `favicon.svg` ≈ 0.2 KB) — well under
+  the 100 KB budget. `og.png` (~17 KB) is social-only and excluded.
 
 ## How to get Lighthouse scores (once live)
 ```bash
