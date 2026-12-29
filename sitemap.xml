@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://azizlabs.tech/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://azizlabs.tech/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://azizlabs.tech/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azizlabs.tech/"/>
+  </url>
+  <url>
+    <loc>https://azizlabs.tech/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://azizlabs.tech/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://azizlabs.tech/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azizlabs.tech/"/>
+  </url>
+</urlset>
