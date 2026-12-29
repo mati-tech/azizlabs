@@ -1,0 +1,38 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Syntax-check every JS file
+        run: |
+          set -e
+          found=0
+          while IFS= read -r -d '' f; do
+            echo "node --check $f"
+            node --check "$f"
+            found=1
+          done < <(find . -type f -name '*.js' -not -path './.git/*' -print0)
+          if [ "$found" -eq 0 ]; then
+            echo "No JS files found to check." >&2
+            exit 1
+          fi
+
+      - name: Data integrity (TEXT key parity + SERVICES fields)
+        run: node tools/check-data.js
+
+      - name: Generated files are up to date
+        run: node tools/prerender.js --check
