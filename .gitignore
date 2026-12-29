@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node (we have no dependencies, but keep it tidy if anyone adds tooling)
+node_modules/
+npm-debug.log*
+
+# Local server / scratch
+*.log
+.cache/

@@ -1,0 +1,41 @@
+# PROJECT_STATUS — Aziz Labs website
+
+_Updated: 2026-12-29_
+
+## What works today
+- The full site is built and generated: English (`/`) and Russian (`/ru/`)
+  pages, services grid, about, contact, footer.
+- Light and dark mode, responsive down to 360 px, fully readable with JS off.
+- SEO in place: per-language title/description, canonical, hreflang, Open
+  Graph + Twitter tags, `og.png`, JSON-LD Organization, `sitemap.xml`,
+  `robots.txt`.
+- No external requests, no fonts, no trackers — one small same-origin CSS +
+  two small same-origin JS files only.
+- CI (`.github/workflows/checks.yml`) runs JS syntax checks, data-integrity
+  checks, and the prerender freshness gate.
+
+## In flight
+- Nothing. Initial build is complete and ready to review/merge.
+
+## Blocked on the owner
+1. **Enable GitHub Pages** (Settings → Pages → Deploy from a branch → `main` /
+   root; custom domain `azizlabs.tech`; Enforce HTTPS).
+2. **DNS at the registrar:** apex `A` records to GitHub Pages IPs + `www` CNAME
+   to `mati-tech.github.io`; a CNAME per service subdomain pointing at its host.
+   (Exact records are in `README.md` → Deployment.)
+3. **Lighthouse on the live URL** — scores can only be measured once the site is
+   served over HTTPS at the real domain. Measured locally the page is tiny and
+   has no blocking third-party resources; see below.
+
+## Page weight (local build)
+- `index.html` ≈ 11 KB, `ru/index.html` ≈ 13 KB, `styles.css` ≈ 8 KB,
+  `app.js` ≈ 2 KB, `site-data.js` ≈ 6 KB. A first English page view loads
+  well under the 100 KB budget (excluding `og.png`, which is ~17 KB and only
+  used for social previews).
+
+## How to get Lighthouse scores (once live)
+```bash
+npx lighthouse https://azizlabs.tech/ --preset=desktop --view
+npx lighthouse https://azizlabs.tech/ --form-factor=mobile --view
+```
+Target: Performance / Accessibility / Best Practices / SEO all ≥ 95.
