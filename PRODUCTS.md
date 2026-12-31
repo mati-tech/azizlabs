@@ -1,28 +1,16 @@
 # Aziz Labs — Product & Service Catalogue
 
-> **Purpose:** The human-maintained catalogue of everything listed in the Aziz Labs website's Services section.
+> **Purpose:** The canonical, human-maintained source of truth for every product/service card on the Aziz Labs website.
 >
-> **Editing rule:** When a product or service is created, changed, launched, paused, or retired, update this file first. Keep the IDs stable; they are used to connect catalogue entries to the website.
->
-> **Important implementation note:** The current website build still reads its rendered service data from `site-data.js` (see `tools/prerender.js`). This Markdown file is the central product register, but it is **not yet wired as the build-time source of truth**. Until that integration is implemented, a catalogue change must also be reflected in `site-data.js` and the generated pages. Do not assume editing this file alone updates the live website.
+> **Editing rule:** Add, update, launch, pause, or retire entries here. The website build and data checks read these records directly; do not maintain a parallel product list in JavaScript.
 
 _Last reviewed: 2026-12-31_
 
-## Current catalogue
+## Product records
 
-The entries below were transcribed from the existing `SERVICES` and `SERVICE_TEXT` data in `site-data.js`, which currently drives the English and Russian website cards.
+Each detail record below is canonical. The website renderer reads these records directly; do not add a duplicate summary table.
 
-| ID | Product / service | Website URL | Status | Icon key |
-|---|---|---|---|---|
-| `studio` | Studio | https://studio.azizlabs.tech | Live | `code` |
-| `academy` | Academy | https://academy.azizlabs.tech | Live | `book` |
-| `jobs` | Jobs | https://jobs.azizlabs.tech | Beta | `search` |
-| `btc` | BTC Forecast | https://btc.azizlabs.tech | Beta | `chart` |
-| `behuman` | BeHuman | https://behuman.azizlabs.tech | Coming soon | `pen` |
-| `expenses` | Expense Tracker | https://expenses.azizlabs.tech | Coming soon | `wallet` |
-| `founder` | Mati Aziz | https://mati.azizlabs.tech | Live | `person` |
 
-## Product details
 
 ### `studio` — Studio
 
@@ -123,9 +111,11 @@ When adding a new entry, copy this template and fill every field with confirmed 
 
 ## Website implementation reference
 
-- Current runtime/build data: `site-data.js` (`SERVICES`, `SERVICE_TEXT.en`, `SERVICE_TEXT.ru`).
+- Canonical product records: this file (`PRODUCTS.md`).
+- Markdown parser: `tools/product-catalogue.js`.
+- Shared non-product configuration, icons, and site copy: `site-data.js`.
 - Page generation: `tools/prerender.js`.
 - Generated website files: `index.html` and `ru/index.html`.
-- Validation: `node tools/check-data.js` and `node tools/prerender.js --check`.
+- Validation: `node tools/product-catalogue.js`, `node tools/check-data.js`, and `node tools/prerender.js --check`.
 
-**Next engineering step to make this file the literal single source of truth:** update the build tooling to read product records from this Markdown file, generate the service data consumed by the site, and validate the catalogue. Until then, keep the Markdown register and `site-data.js` in sync.
+**Source-of-truth rule:** product data is read from this Markdown file at build and validation time. `site-data.js` intentionally contains no duplicate product records.
