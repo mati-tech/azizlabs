@@ -100,6 +100,40 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Repository:** https://github.com/mati-tech/bitgeeks_journal
 - **Notes:** The repository describes a phase-one backend with authentication, trade management, screenshot uploads, analytics, and AI insights. A Flutter client is planned for phase two; no public production app URL was confirmed.
 
+
+### `quicksell` — QuickSell Bot
+
+- **Type:** Product · Telegram business bot
+- **URL:** https://github.com/mati-tech/bot_cadovad
+- **Status:** Coming soon
+- **Icon key:** `wallet`
+- **English description:** Manage shop inventory, sales, customer debts, subscriptions, and business reports through Telegram.
+- **Russian description:** Управляйте складом, продажами, долгами покупателей, подписками и отчётами магазина через Telegram.
+- **Repository:** https://github.com/mati-tech/bot_cadovad
+- **Notes:** The repository describes a multi-shop inventory and sales-management bot with product tracking, installment payments, debt management, reporting, and subscription plans. No public production bot link was confirmed.
+
+### `crypto-alerts` — Crypto Alert Bot
+
+- **Type:** Product · Telegram bot
+- **URL:** https://github.com/mati-tech/alert_bot
+- **Status:** Coming soon
+- **Icon key:** `chart`
+- **English description:** Set cryptocurrency price targets and receive Telegram alerts when the market reaches them.
+- **Russian description:** Устанавливайте целевые цены криптовалют и получайте уведомления в Telegram при их достижении.
+- **Repository:** https://github.com/mati-tech/alert_bot
+- **Notes:** The repository describes MEXC price monitoring, automatic above/below alert direction, PostgreSQL persistence, and Telegram notifications. No public bot username or production URL was confirmed.
+
+### `freelance` — Freelance Marketplace
+
+- **Type:** Product · Marketplace
+- **URL:** https://github.com/mati-tech/freelance
+- **Status:** Coming soon
+- **Icon key:** `search`
+- **English description:** A freelance marketplace for discovering professionals, posting projects, submitting proposals, and managing contracts.
+- **Russian description:** Фриланс-маркетплейс для поиска специалистов, публикации проектов, откликов и управления контрактами.
+- **Repository:** https://github.com/mati-tech/freelance
+- **Notes:** The repository documents a Next.js frontend, Hono API, Neon/PostgreSQL, authentication, professional profiles, job posts, proposals, contracts, reviews, and moderation. Payment settlement is not enabled and no production URL was confirmed.
+
 ---
 
 ## How to update this catalogue
