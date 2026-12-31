@@ -17,11 +17,20 @@ var path = require("path");
 
 var ROOT = path.resolve(__dirname, "..");
 var data = require(path.join(ROOT, "site-data.js"));
+var catalogue = require(path.join(ROOT, "tools", "product-catalogue.js")).loadCatalogue();
 var CONFIG = data.CONFIG;
-var SERVICES = data.SERVICES;
+var SERVICES = catalogue.map(function (product) {
+  return { id: product.id, icon: product.icon, url: product.url, status: product.status };
+});
 var PRINCIPLES = data.PRINCIPLES;
 var ICONS = data.ICONS;
 var TEXT = data.TEXT;
+["en", "ru"].forEach(function (lang) {
+  TEXT[lang].services = {};
+  catalogue.forEach(function (product) {
+    TEXT[lang].services[product.id] = { name: product.name, line: product[lang] };
+  });
+});
 
 var CHECK = process.argv.indexOf("--check") !== -1;
 
