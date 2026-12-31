@@ -16,10 +16,19 @@
 
 var path = require("path");
 var data = require(path.join(__dirname, "..", "site-data.js"));
+var catalogue = require("./product-catalogue").loadCatalogue();
 var CONFIG = data.CONFIG;
-var SERVICES = data.SERVICES;
+var SERVICES = catalogue.map(function (product) {
+  return { id: product.id, icon: product.icon, url: product.url, status: product.status };
+});
 var ICONS = data.ICONS;
 var TEXT = data.TEXT;
+["en", "ru"].forEach(function (lang) {
+  TEXT[lang].services = {};
+  catalogue.forEach(function (product) {
+    TEXT[lang].services[product.id] = { name: product.name, line: product[lang] };
+  });
+});
 
 var errors = [];
 
@@ -129,4 +138,4 @@ if (errors.length) {
   errors.forEach(function (e) { console.error("  - " + e); });
   process.exit(1);
 }
-console.log("check-data: OK (" + SERVICES.length + " services, " + langs.join("/") + " in sync).");
+console.log("check-data: OK (" + SERVICES.length + " catalogue records, " + langs.join("/") + " in sync).");
