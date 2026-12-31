@@ -76,6 +76,30 @@ Each detail record below is canonical. The website renderer reads these records 
 - **English description:** Founder's profile and portfolio.
 - **Russian description:** Профиль и портфолио основателя.
 
+
+### `bitcollector` — BitCollector
+
+- **Type:** Product · Android app
+- **URL:** https://github.com/mati-tech/BitCollector
+- **Status:** Beta
+- **Icon key:** `wallet`
+- **English description:** Track cryptocurrency positions, DCA buys and sells, live prices, and profit or loss.
+- **Russian description:** Отслеживайте криптопозиции, покупки и продажи по стратегии DCA, актуальные цены и прибыль или убыток.
+- **Repository:** https://github.com/mati-tech/BitCollector
+- **Backend repository:** https://github.com/mati-tech/BitCollectorServer
+- **Notes:** Android client with a Kotlin/Ktor backend, PostgreSQL sync, MEXC market prices, position and trade history, and an APK download page. No dedicated Aziz Labs product domain was confirmed, so the repository is the current destination.
+
+### `trading-journal` — Trading Journal
+
+- **Type:** Product · Trading journal
+- **URL:** https://github.com/mati-tech/bitgeeks_journal
+- **Status:** Coming soon
+- **Icon key:** `chart`
+- **English description:** A trading journal for recording trades, reviewing performance, and generating AI-assisted insights.
+- **Russian description:** Дневник трейдера для учёта сделок, анализа результатов и получения аналитики с помощью ИИ.
+- **Repository:** https://github.com/mati-tech/bitgeeks_journal
+- **Notes:** The repository describes a phase-one backend with authentication, trade management, screenshot uploads, analytics, and AI insights. A Flutter client is planned for phase two; no public production app URL was confirmed.
+
 ---
 
 ## How to update this catalogue
