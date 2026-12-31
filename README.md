@@ -15,10 +15,15 @@ no npm dependencies, no external requests** — so it loads fast everywhere
 
 ## How it works
 
-`site-data.js` is the single source of truth: it holds the brand config, the
-list of services, the inline SVG icons, and all copy for both languages.
+`PRODUCTS.md` is the single source of truth for every product/service card:
+its stable ID, display name, type, URL, status, icon key, and English/Russian
+card descriptions. Do not duplicate product records in JavaScript.
 
-`tools/prerender.js` reads `site-data.js` + `src/template.html` and generates
+`site-data.js` holds shared brand configuration, icons, and the rest of the
+site copy. `tools/product-catalogue.js` parses `PRODUCTS.md`; both the
+prerenderer and data checker consume those parsed records.
+
+`tools/prerender.js` reads `PRODUCTS.md`, `site-data.js` + `src/template.html` and generates
 the final static files, which **are committed** so Pages serves them directly
 with no build step:
 
@@ -35,34 +40,27 @@ visitor's language choice).
 
 ---
 
-## Add a new service
+## Add or update a product
 
-Adding a service is a **one-entry** change:
-
-1. Open `site-data.js`.
-2. Add an entry to `SERVICES`, e.g.:
-
-   ```js
-   { id: "newthing", icon: "chart", url: "https://newthing.azizlabs.tech", status: "beta" }
-   ```
-
-   - `icon` must be a key that exists in `ICONS` (add a new inline-SVG icon
-     there if you need one).
-   - `status` is one of `"live"`, `"beta"`, `"soon"`. `"soon"` cards are shown
-     but are not clickable.
-
-3. Add its name + one-liner for **both** languages under `SERVICE_TEXT.en` and
-   `SERVICE_TEXT.ru`, keyed by the same `id`.
-
-4. Regenerate and commit:
+1. Edit the matching product detail record in `PRODUCTS.md`, or copy its
+   template to add a new record. Keep IDs unique and stable.
+2. Fill in the type, HTTPS URL, status (`Coming soon`, `Beta`, or `Live`),
+   existing icon key, and both language descriptions.
+3. Validate and regenerate the committed static pages:
 
    ```bash
+   node tools/product-catalogue.js
+   node tools/check-data.js
    node tools/prerender.js
-   git add -A && git commit -m "feat: add <name> service"
+   node tools/prerender.js --check
    ```
 
-Run `node tools/check-data.js` to confirm the data is consistent (it is also
-run in CI).
+4. Commit `PRODUCTS.md` together with the regenerated `index.html` and
+   `ru/index.html` when output changes.
+
+The product catalogue is parsed directly at build time; there is no second
+product list to keep in sync. Add a new icon SVG to `ICONS` in
+`site-data.js` only when the catalogue needs an icon that does not exist.
 
 ---
 
@@ -80,7 +78,8 @@ Useful commands:
 ```bash
 node tools/prerender.js          # regenerate the pages
 node tools/prerender.js --check  # fail if committed files are stale (CI uses this)
-node tools/check-data.js         # TEXT-key parity + SERVICES field checks
+node tools/product-catalogue.js  # parse/validate the canonical product records
+node tools/check-data.js         # TEXT-key parity + catalogue field checks
 node tools/make-og.js            # regenerate og.png (1200x630 share image)
 ```
 
@@ -137,10 +136,12 @@ wherever that service is hosted.
 index.html          ru/index.html        # generated pages (committed)
 sitemap.xml         robots.txt           # generated SEO files (committed)
 styles.css          app.js               # styles + progressive-enhancement JS
-site-data.js                             # single source of truth (config, services, copy)
+PRODUCTS.md                               # canonical product/service catalogue
+site-data.js                             # shared config, icons + non-product copy
 favicon.svg         og.png               # brand assets
 src/template.html                        # page template for the prerenderer
 tools/prerender.js  tools/check-data.js  # build + validation
+tools/product-catalogue.js                 # PRODUCTS.md parser
 tools/make-og.js    tools/og-font.js     # og.png generator (pure Node)
 CNAME  .nojekyll  .gitignore             # hosting config
 .github/workflows/checks.yml             # CI
