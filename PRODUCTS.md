@@ -30,6 +30,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `book`
 - **English description:** Learn the tech industry from scratch, with courses and practice.
 - **Russian description:** Освойте ИТ с нуля — курсы и практика.
+- **Repository:** https://github.com/mati-tech/mati-tech-academy
+
 
 ### `jobs` — Jobs
 
@@ -39,6 +41,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `search`
 - **English description:** Job-search assistant: discover jobs, track applications.
 - **Russian description:** Помощник в поиске работы: находите вакансии и ведите отклики.
+- **Repository:** https://github.com/mati-tech/mati-tech-job
+
 
 ### `btc` — BTC Forecast
 
@@ -48,6 +52,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `chart`
 - **English description:** Bitcoin price forecasts from machine-learning models.
 - **Russian description:** Прогноз цены биткоина на моделях машинного обучения.
+- **Repository:** https://github.com/mati-tech/btc-forecast-app
+
 
 ### `behuman` — BeHuman
 
@@ -57,6 +63,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `pen`
 - **English description:** Writing assistant that keeps your facts and meaning.
 - **Russian description:** Помощник в письме, сохраняющий ваши факты и смысл.
+- **Repository:** https://github.com/mati-tech/behuman
+
 
 ### `expenses` — Expense Tracker
 
@@ -66,6 +74,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `wallet`
 - **English description:** Track personal spending simply.
 - **Russian description:** Простой учёт личных расходов.
+- **Notes:** No matching owner repository was identified during this audit; retained as an existing planned entry.
+
 
 ### `founder` — Mati Aziz
 
@@ -75,6 +85,8 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Icon key:** `person`
 - **English description:** Founder's profile and portfolio.
 - **Russian description:** Профиль и портфолио основателя.
+
+- **Repository:** https://github.com/mati-tech/mati-tech-
 
 
 ### `bitcollector` — BitCollector
