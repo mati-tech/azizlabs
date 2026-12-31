@@ -13,14 +13,15 @@ to its own subdomain.
 - Loads very fast and fully inside Russia (no external requests at all).
 - Works well on phones; no horizontal scroll at 360 px.
 - Reads correctly with JavaScript disabled.
-- Adding a service = **one entry** in `site-data.js`.
+- Adding a product = **one record** in `PRODUCTS.md`.
 - Lighthouse mobile: Performance, Accessibility, Best Practices, SEO all ≥ 95.
 
 ## §2 Current state
 
 | Area                    | Status | Key files |
 |-------------------------|:------:|-----------|
-| Data model              | ✅ | `site-data.js` |
+| Product catalogue       | ✅ | `PRODUCTS.md`, `tools/product-catalogue.js` |
+| Shared site data         | ✅ | `site-data.js` |
 | Template + prerender    | ✅ | `src/template.html`, `tools/prerender.js` |
 | Generated pages         | ✅ | `index.html`, `ru/index.html` |
 | Styles (light/dark)     | ✅ | `styles.css` |
@@ -45,13 +46,15 @@ to its own subdomain.
   don't need) and **Next.js** (overkill; SSR/runtime not wanted for a static
   page). We keep the "typed + tests + CI" spirit via Node `--check`, data
   integrity checks, and a prerender `--check` gate.
-- **Data flow:** `site-data.js` (CONFIG, SERVICES, ICONS, TEXT.en/ru) →
-  `tools/prerender.js` + `src/template.html` → committed `index.html`,
+- **Data flow:** `PRODUCTS.md` → `tools/product-catalogue.js` + `site-data.js`
+  (shared config, ICONS, non-product copy) → `tools/prerender.js` +
+  `src/template.html` → committed `index.html`,
   `ru/index.html`, `sitemap.xml`, `robots.txt`. GitHub Pages serves the
   committed files directly; there is no build step at deploy time.
-- **Data model:** a service is `{ id, icon, url, status }` where `icon` keys into
-  `ICONS`, `status ∈ {live, beta, soon}`, and translated `name`/`line` live in
-  `TEXT[lang].services[id]`.
+- **Product data model:** each `PRODUCTS.md` record contains the stable ID,
+  name, type, HTTPS URL, display status, icon key, and English/Russian card
+  descriptions. The parser maps `Coming soon`/`Beta`/`Live` to the internal
+  `soon`/`beta`/`live` statuses consumed by the renderer.
 
 ## §4 Setup & commands
 
@@ -59,6 +62,7 @@ No install. Serve statically for preview:
 
 ```bash
 python3 -m http.server 8000      # http://localhost:8000/  and  /ru/
+node tools/product-catalogue.js # validate/parse PRODUCTS.md
 node tools/prerender.js          # regenerate pages + sitemap + robots
 node tools/prerender.js --check  # CI gate: fail if committed output is stale
 node tools/check-data.js         # TEXT parity + SERVICES field checks
@@ -74,7 +78,7 @@ node tools/make-og.js            # regenerate og.png
   no transpile); 2-space indent; keep everything dependency-free.
 - **Copy:** real, natural English and Russian. No lorem ipsum, no invented
   stats/clients/awards/testimonials.
-- **Whenever you change `site-data.js` or `src/template.html`, run
+- **Whenever you change `PRODUCTS.md`, `site-data.js` or `src/template.html`, run
   `node tools/prerender.js` and commit the regenerated files** — CI fails
   otherwise.
 
@@ -119,7 +123,7 @@ and update `PROJECT_STATUS.md` / `improvement.md` **in place**.
   **Accept:** email row renders on both pages; `--check` passes.
 
 - **T-05 — Flip BeHuman / Expense Tracker to live** · _Planned (when ready)_
-  Change their `status` from `soon` to `beta`/`live` in `site-data.js`,
+  Change their **Status** in `PRODUCTS.md` from `Coming soon` to `Beta`/`Live`,
   regenerate. **Accept:** cards become clickable; footer links activate.
 
 - **T-06 — Visual polish (animations + detail)** · _Done (PR #2)_
