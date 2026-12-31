@@ -1,12 +1,8 @@
 /*
- * site-data.js — the single source of truth for Aziz Labs.
- *
- * To add a new service: add ONE entry to SERVICES below (give it an `icon`
- * key that exists in ICONS), add its name/line to SERVICE_TEXT.en and .ru,
- * then run `node tools/prerender.js` and commit the regenerated files.
- *
- * Runs in two places (browser + Node via require), so keep it plain,
- * dependency-free, and ES5-compatible. The UMD-style export is at the bottom.
+ * site-data.js — shared non-catalogue site configuration and presentation data.
+ * Product cards and translated copy live only in PRODUCTS.md and are loaded
+ * by Node build/validation tools through tools/product-catalogue.js.
+ * Keep this file dependency-free and ES5-compatible.
  */
 
 var CONFIG = {
@@ -24,20 +20,8 @@ var CONFIG = {
   year: new Date().getFullYear()
 };
 
-/*
- * Each service: id, icon (key in ICONS), subdomain url, status.
- * Status is one of: "live", "beta", "soon". "soon" cards render but are not
- * clickable. Translated name + one-liner live in TEXT[lang].services[id].
- */
-var SERVICES = [
-  { id: "studio",   icon: "code",    url: "https://studio.azizlabs.tech",   status: "live" },
-  { id: "academy",  icon: "book",    url: "https://academy.azizlabs.tech",  status: "live" },
-  { id: "jobs",     icon: "search",  url: "https://jobs.azizlabs.tech",     status: "beta" },
-  { id: "btc",      icon: "chart",   url: "https://btc.azizlabs.tech",      status: "beta" },
-  { id: "behuman",  icon: "pen",     url: "https://behuman.azizlabs.tech",  status: "soon" },
-  { id: "expenses", icon: "wallet",  url: "https://expenses.azizlabs.tech", status: "soon" },
-  { id: "founder",  icon: "person",  url: "https://mati.azizlabs.tech",     status: "live" }
-];
+/* Product records are loaded from PRODUCTS.md by the build tools. */
+var SERVICES = [];
 
 /*
  * The "How we work" principles. Icons key into ICONS; text is in
@@ -201,35 +185,9 @@ var TEXT = {
   }
 };
 
-/*
- * Service names and one-liners per language. Merged into TEXT[lang].services.
- */
-var SERVICE_TEXT = {
-  en: {
-    studio:   { name: "Studio",          line: "Custom software: websites, apps and bots, built to order." },
-    academy:  { name: "Academy",         line: "Learn the tech industry from scratch, with courses and practice." },
-    jobs:     { name: "Jobs",            line: "Job-search assistant: discover jobs, track applications." },
-    btc:      { name: "BTC Forecast",    line: "Bitcoin price forecasts from machine-learning models." },
-    behuman:  { name: "BeHuman",         line: "Writing assistant that keeps your facts and meaning." },
-    expenses: { name: "Expense Tracker", line: "Track personal spending simply." },
-    founder:  { name: "Mati Aziz",       line: "Founder's profile and portfolio." }
-  },
-  ru: {
-    studio:   { name: "Studio",          line: "Софт на заказ: сайты, приложения и боты." },
-    academy:  { name: "Academy",         line: "Освойте ИТ с нуля — курсы и практика." },
-    jobs:     { name: "Jobs",            line: "Помощник в поиске работы: находите вакансии и ведите отклики." },
-    btc:      { name: "BTC Forecast",    line: "Прогноз цены биткоина на моделях машинного обучения." },
-    behuman:  { name: "BeHuman",         line: "Помощник в письме, сохраняющий ваши факты и смысл." },
-    expenses: { name: "Expense Tracker", line: "Простой учёт личных расходов." },
-    founder:  { name: "Mati Aziz",       line: "Профиль и портфолио основателя." }
-  }
-};
-
-for (var _lang in SERVICE_TEXT) {
-  if (Object.prototype.hasOwnProperty.call(SERVICE_TEXT, _lang)) {
-    TEXT[_lang].services = SERVICE_TEXT[_lang];
-  }
-}
+/* Populated from PRODUCTS.md by the build tools. */
+TEXT.en.services = {};
+TEXT.ru.services = {};
 
 // UMD-style export: global in the browser, require() in Node.
 (function (root, data) {
