@@ -14,6 +14,8 @@ var VALID_STATUS = { "Live": "live", "Beta": "beta", "Coming soon": "soon" };
 
 function parseCatalogue(markdown) {
   var products = [];
+  // Ignore fenced examples, including the copy/paste template at the end of PRODUCTS.md.
+  markdown = markdown.replace(/```[\\s\\S]*?```/g, "");
   var pattern = /^### `([a-z0-9-]+)` — (.+)\r?\n([\s\S]*?)(?=^### `|^---\s*$|^##\s|$(?![\s\S]))/gm;
   var match;
   while ((match = pattern.exec(markdown)) !== null) {
