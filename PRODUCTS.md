@@ -4,7 +4,7 @@
 >
 > **Editing rule:** Add, update, launch, pause, or retire entries here. The website build and data checks read these records directly; do not maintain a parallel product list in JavaScript.
 
-_Last reviewed: 2027-01-01_
+_Last reviewed: 2026-12-31_
 
 ## Product records
 
@@ -146,6 +146,28 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Repository:** https://github.com/mati-tech/freelance
 - **Notes:** The repository documents a Next.js frontend, Hono API, Neon/PostgreSQL, authentication, professional profiles, job posts, proposals, contracts, reviews, and moderation. Payment settlement is not enabled and no production URL was confirmed.
 
+
+### `lingura` — Lingura
+
+- **Type:** Product · Language learning platform
+- **URL:** https://github.com/mati-tech/lingura
+- **Status:** Coming soon
+- **Icon key:** `book`
+- **English description:** Learn German step by step with structured lessons, interactive exercises and a CEFR-guided learning path.
+- **Russian description:** Изучайте немецкий шаг за шагом: структурированные уроки, интерактивные упражнения и программа, ориентированная на уровни CEFR.
+- **Repository:** https://github.com/mati-tech/lingura
+- **Notes:** Initial course: Standard German (Germany), taught through English, from an internal absolute-beginner bridge (A0/pre-A1) through C2. Twelve drafted A0 lessons currently have playable interactive routes. Accounts, saved learner progress, audio/listening and reviewed A1–C2 lesson content remain in development.
+
+### `narova` — Narova
+
+- **Type:** Product · AI video creation platform
+- **URL:** https://github.com/mati-tech/narova
+- **Status:** Coming soon
+- **Icon key:** `code`
+- **English description:** Turn ideas, stories and scripts into short videos with AI-assisted scenes, narration, music and subtitles.
+- **Russian description:** Превращайте идеи, истории и сценарии в короткие видео с помощью ИИ: сцены, озвучка, музыка и субтитры.
+- **Repository:** https://github.com/mati-tech/narova
+- **Notes:** Planned as an AI-powered creative studio with a video workflow, project management and replaceable generation providers. The initial generation target is up to 30 seconds per video with a $0 generation budget; free-provider availability and quality constraints are being evaluated. Do not present generation as generally available until the workflow is implemented and verified.
 
 ### `testora` — Testora
 
