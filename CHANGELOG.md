@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Added Lingura, the German language-learning platform, and Narova, the AI video-creation platform, to the Aziz Labs product catalogue in English and Russian. Both are marked Coming soon while public product experiences are still in development.
+
 Notable user-facing changes per merged PR.
 
 ## Unreleased
