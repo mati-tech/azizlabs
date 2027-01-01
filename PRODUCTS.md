@@ -4,7 +4,7 @@
 >
 > **Editing rule:** Add, update, launch, pause, or retire entries here. The website build and data checks read these records directly; do not maintain a parallel product list in JavaScript.
 
-_Last reviewed: 2026-12-31_
+_Last reviewed: 2027-01-01_
 
 ## Product records
 
@@ -145,6 +145,18 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Russian description:** Фриланс-маркетплейс для поиска специалистов, публикации проектов, откликов и управления контрактами.
 - **Repository:** https://github.com/mati-tech/freelance
 - **Notes:** The repository documents a Next.js frontend, Hono API, Neon/PostgreSQL, authentication, professional profiles, job posts, proposals, contracts, reviews, and moderation. Payment settlement is not enabled and no production URL was confirmed.
+
+
+### `testora` — Testora
+
+- **Type:** Product · TOEFL preparation platform
+- **URL:** https://github.com/mati-tech/Testora
+- **Status:** Coming soon
+- **Icon key:** `book`
+- **English description:** Prepare for the TOEFL with guided Reading, Listening, Writing and Speaking lessons, interactive practice, learner progress tracking, and a planned series of ten mock exams.
+- **Russian description:** Готовьтесь к TOEFL с помощью пошаговых уроков по Reading, Listening, Writing и Speaking, интерактивных заданий, отслеживания прогресса и запланированной серии из десяти пробных экзаменов.
+- **Repository:** https://github.com/mati-tech/Testora
+- **Notes:** In development. The current scope includes learner accounts, guided starter lessons, saved quick-check practice and lesson progress. The ten-exam series and estimated scoring experience are planned; this is not an official ETS product and does not provide official TOEFL scores.
 
 ---
 
