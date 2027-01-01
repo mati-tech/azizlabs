@@ -314,19 +314,7 @@ if (CHECK) {
   outputs.forEach(function (o) {
     var p = path.join(ROOT, o.file);
     var existing = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
-    if (existing !== o.content) {
-      stale.push(o.file);
-      var a = (existing || "").split("\n");
-      var b = o.content.split("\n");
-      for (var d = 0; d < Math.max(a.length, b.length); d++) {
-        if (a[d] !== b[d]) {
-          console.error("DEBUG first diff " + o.file + " line " + (d + 1));
-          console.error("ACTUAL:   " + String(a[d]).slice(0, 500));
-          console.error("EXPECTED: " + String(b[d]).slice(0, 500));
-          break;
-        }
-      }
-    }
+    if (existing !== o.content) { stale.push(o.file); }
   });
   if (stale.length) {
     console.error("prerender --check: these generated files are out of date:");
