@@ -169,6 +169,17 @@ Each detail record below is canonical. The website renderer reads these records 
 - **Repository:** https://github.com/mati-tech/narova
 - **Notes:** Planned as an AI-powered creative studio with a video workflow, project management and replaceable generation providers. The initial generation target is up to 30 seconds per video with a $0 generation budget; free-provider availability and quality constraints are being evaluated. Do not present generation as generally available until the workflow is implemented and verified.
 
+### `testora` — Testora
+
+- **Type:** Product · TOEFL preparation platform
+- **URL:** https://github.com/mati-tech/Testora
+- **Status:** Coming soon
+- **Icon key:** `book`
+- **English description:** Prepare for the TOEFL with guided Reading, Listening, Writing and Speaking lessons, interactive practice, learner progress tracking, and a planned series of ten mock exams.
+- **Russian description:** Готовьтесь к TOEFL с помощью пошаговых уроков по Reading, Listening, Writing и Speaking, интерактивных заданий, отслеживания прогресса и запланированной серии из десяти пробных экзаменов.
+- **Repository:** https://github.com/mati-tech/Testora
+- **Notes:** In development. The current scope includes learner accounts, guided starter lessons, saved quick-check practice and lesson progress. The ten-exam series and estimated scoring experience are planned; this is not an official ETS product and does not provide official TOEFL scores.
+
 ---
 
 ## How to update this catalogue
